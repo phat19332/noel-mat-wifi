@@ -1,0 +1,31 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const B=require('./bot-engine'),D=require('./debug-sprint');
+const raw=fs.readFileSync('index.html','utf8'),vmctx={module:{exports:{}},DebugSprint:D};
+vm.runInNewContext(raw.split('<script>')[1].split('</script>')[0],vmctx);
+const G=vmctx.module.exports,s=G.make(2);
+const trigger=(rng)=>{G.tick(s,s.gap+.001);s.round.p=s.round.center;return G.press(s,rng)};
+assert.equal(G.press(s),'start');assert.equal(s.remaining,30);
+assert.equal(trigger(()=>0),'challenge');assert.equal(s.challenge.boss,false);assert.equal(s.points,0);
+const remaining=s.remaining;
+G.tick(s,3);assert.equal(s.remaining,remaining);assert.equal(s.challenge.left,12);
+assert.equal(G.press(s),'ignored');assert.notEqual(D.check(s.challenge,'return strength > 70;',B.compile),null);
+assert.equal(s.points,0);assert.equal(D.check(s.challenge,'return strength >= 70;',B.compile),null);
+assert.equal(G.grade(s,true),true);assert.equal(G.grade(s,true),false);
+assert.equal(s.points,1);assert.equal(s.best,2);
+assert.equal(trigger(()=>0),'challenge');assert.equal(s.challenge.boss,false);
+G.tick(s,16);assert.equal(s.result,'debugFail');assert.equal(s.points,1);
+assert.equal(trigger(()=>0),'challenge');assert.equal(s.challenge.boss,true);assert.equal(s.challenge.left,25);
+G.tick(s,25);assert.equal(s.result,'bossFail');assert.equal(s.points,0);assert.equal(s.streak,0);
+assert.equal(trigger(()=>0),'challenge');assert.ok(s.challenge.boss);
+const expected='if (fake) return urgent && strength >= 95; return strength >= 65;';
+assert.equal(D.check(s.challenge,expected,B.compile),null);G.grade(s,true);assert.equal(s.points,3);assert.equal(s.best,3);
+assert.equal(trigger(()=>0),'challenge');assert.ok(s.challenge.boss);G.grade(s,false);assert.equal(s.points,1);assert.equal(s.best,3);
+G.tick(s,s.gap+.001);s.round.p=s.round.bait.center;assert.equal(G.press(s),'bait');assert.equal(s.challenge,null);
+G.tick(s,s.gap+.001);s.round.p=s.round.dir===1?.98:.02;G.tick(s,.05);assert.equal(s.result,'timeout');
+G.tick(s,31);assert.equal(s.mode,'end');assert.equal(s.remaining,0);
+assert.equal(G.press(s),'start');assert.equal(s.points,0);assert.equal(s.best,3);assert.equal(s.attempt,0);
+const normal=['return strength>=70;','return !fake && strength>=70;','return urgent && strength>=60;','return strength>90;','return !fake && urgent;','return strength>=45 && !fake;'];
+const bosses=['if (urgent && !fake) return strength>=45; return strength>=70 && !fake;',expected];
+for(const [boss,answers] of [[false,normal],[true,bosses]])for(let j=0;j<answers.length;j++){const q={boss,j};assert.notEqual(D.check(q,D.get(q).code,B.compile),null);assert.equal(D.check(q,answers[j],B.compile),null);}
+for(let i=0;i<35;i++){const r=G.packet(i,i);assert.ok(r.center-r.w/2>0&&r.center+r.w/2<1);if(r.bait)assert.ok(Math.abs(r.bait.center-r.center)>(r.w+r.bait.w)/2);}
+console.log('PASS: gated points, paused arcade, fixed deadline, safe retry, boss loss/win, no double points, bait, reset and all 8 puzzles');

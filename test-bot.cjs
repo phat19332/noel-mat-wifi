@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'), B=require('./bot-engine');
+const run=(code,n,expected)=>{let x=B.check(code,n);assert.equal(x.total,[101,202,404][n]);assert.equal(x.passes===x.total,expected);return x;};
+run(B.starters[0],0,false);run(B.starters[1],1,false);run(B.starters[2],2,false);
+run('return strength >= 70;',0,true);
+run('return strength >= 70 && !fake;',1,true);
+run('if (urgent && !fake) { return strength >= 45; } return strength >= 70 && !fake;',2,true);
+run('return !fake && (strength >= 70 || urgent && strength >= 45);',2,true);
+run('return strength == 85 || strength == 70 || strength == 100;',0,false);
+assert.ok(run('return strength == 85 || strength == 70 || strength == 100;',0,false).rows.some(r=>r.got!==r.want));
+assert.equal(B.compile('return (3 && 2) == 1;')({}),true);
+assert.equal(B.compile('// no JavaScript\nreturn true;')({}),true);
+assert.throws(()=>B.compile('return strength >= 70'),{type:'expected',arg:';'});
+assert.throws(()=>B.compile('return window.open(1);'),{type:'token',arg:'window'});
+assert.throws(()=>B.compile('return true; alert(1);'),{type:'extra'});
+assert.throws(()=>B.compile('return '+ '('.repeat(120)),{type:'long'});
+console.log('OK: starter failures, all three levels, boundaries, equivalents, hidden counterexample, C-like precedence and invalid input');

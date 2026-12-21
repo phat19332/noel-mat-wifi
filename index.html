@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c1b17"><meta name="description" content="Game Noel một nút: bắt Wi-Fi cây thông, nộp bài trước khi hết giờ."><title>Noel Mất Wi-Fi</title>
+<style>
+:root{color-scheme:dark;--night:#101c19;--green:#b8f2a7;--ink:#f9f1de;--mute:#c2cec0;--red:#ff9781;--mono:ui-monospace,Consolas,monospace}*{box-sizing:border-box}body{margin:0;min-height:100svh;padding:16px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#263e2e,#101c19 66%,#0a1511);color:var(--ink);font-family:system-ui,sans-serif}main{width:min(100%,540px)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 9px}.eyebrow{font:800 .68rem var(--mono);letter-spacing:.13em;color:var(--green)}.controls{display:flex;gap:7px}button{cursor:pointer;touch-action:manipulation;font:inherit}button:focus-visible{outline:3px solid white;outline-offset:3px}.tiny{padding:8px 10px;border:1px solid #526755;border-radius:8px;background:#1b3226;color:var(--ink);font:800 .72rem var(--mono);white-space:nowrap}.card{overflow:hidden;background:#182a21;border:1px solid #57705d;border-radius:23px;box-shadow:0 12px 35px #06140aab}.stage{position:relative;display:grid;grid-template-columns:1fr min(36%,155px);align-items:center;min-height:145px;padding:12px 16px 7px;background:radial-gradient(ellipse at 88% 64%,#41624b,#20392e 53%,#182821)}h1{font-size:clamp(1.72rem,6vw,2.9rem);line-height:.96;letter-spacing:-.05em;margin:.3em 0 .32em;text-wrap:balance}p{margin:.35em 0}.tag{font:700 .66rem var(--mono);color:#ffc88a;text-transform:uppercase}.instruction{font-size:.85rem;color:var(--mute);max-width:290px}.tree{width:100%;height:auto}.live .lights{filter:drop-shadow(0 0 3px #ffeeae)}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-block:1px solid #435a45;background:#14261d}.stats div{padding:8px 5px;text-align:center}.stats div+div{border-left:1px solid #435a45}.stats b{font:900 1.18rem var(--mono);display:block;color:#ffe6ae}.stats small{display:block;margin-bottom:3px;font:750 .64rem var(--mono);color:var(--mute);letter-spacing:.08em}.deck{padding:12px 15px 15px}.packet{display:flex;gap:8px;align-items:center;justify-content:space-between;height:31px;padding:0 8px;background:#10251d;border-radius:7px;color:#e9e6c7;font:700 clamp(.64rem,3.2vw,.84rem) var(--mono);white-space:nowrap}.packet code{overflow:hidden;text-overflow:ellipsis}.packet b{color:#bfdcb2}.track{height:57px;margin:10px 0 4px;border:1px solid #63806a;border-radius:12px;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#1b372a 0 1px,#10261e 1px 10%);touch-action:manipulation;cursor:pointer}.zone{position:absolute;height:36px;top:9px;border-radius:7px;display:grid;place-items:center;color:#112718;font:1000 1.03rem var(--mono);overflow:hidden;pointer-events:none}.good{background:repeating-linear-gradient(130deg,#a7eb94 0 8px,#baf2a9 8px 16px)}.bait{background:repeating-linear-gradient(130deg,#ff977f 0 8px,#ffaf96 8px 16px)}[hidden]{display:none!important}.track[data-zone=good]{border-color:#c7ffa9;box-shadow:0 0 15px #93e56d3d}.needle{position:absolute;top:4px;bottom:4px;width:5px;border-radius:5px;background:#ffedaa;box-shadow:0 0 9px #ffffbe;transform:translateX(-50%);pointer-events:none}.legend{display:flex;justify-content:space-between;gap:8px;font:700 .67rem var(--mono);color:var(--mute);min-height:16px}.legend .g{color:var(--green)}.legend .r{color:var(--red)}.feedback{padding:7px 0;min-height:52px;color:var(--mute);font-size:.85rem;line-height:1.35}.feedback.ok{color:var(--green)}.feedback.no{color:#ffae9d}.action{width:100%;height:54px;border:0;border-radius:11px;box-shadow:0 4px #5c8e57;background:var(--green);font:900 clamp(.9rem,4.5vw,1.11rem) var(--mono);letter-spacing:.025em;color:#112819}.action:active{transform:translateY(2px);box-shadow:0 2px #5c8e57}footer{text-align:center;color:#bdcbbf;margin:11px 0 0;font-size:.72rem}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}@media(max-width:380px){body{padding:9px}.stage{padding-inline:12px}.deck{padding-inline:11px}.controls{gap:4px}.tiny{padding-inline:7px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+[hidden]{display:none!important}.pickMode{display:flex;gap:8px;margin:0 0 9px}.pickMode button{flex:1;padding:10px;min-height:43px;border:1px solid #52725c;border-radius:9px;background:#142b20;color:var(--ink);font:800 .77rem var(--mono)}.pickMode button[aria-pressed=true],.stepnav button[aria-pressed=true]{background:#b8f2a7;color:#142b20;border-color:#b8f2a7}.lab{padding:15px}.lab h2{margin:3px 0 7px;font-size:clamp(1.45rem,5vw,2.12rem);line-height:1.05;letter-spacing:-.035em}.lab p{font-size:.88rem}.stepnav{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 9px}.stepnav button{padding:7px 8px;border:1px solid #547259;border-radius:7px;font:800 .67rem var(--mono);color:#f4efd8;background:#263c2d}.stepnav button:disabled{opacity:.48;cursor:default}.labGoal{color:#fff0bd;font-weight:750}.vars{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 10px}.vars code{display:block;border:1px solid #3d5b46;border-radius:5px;padding:3px 5px;font-size:.71rem;color:var(--green);background:#14291e}.editor{border:1px solid #4c6a55;border-radius:11px;overflow:hidden;background:#101f18}.editor label{display:block;padding:7px 9px;font:750 .69rem var(--mono);color:#e2d4b1;background:#21362a}.editor pre{margin:0;padding:6px 9px;font:700 .73rem var(--mono);color:#a8ccb4;white-space:pre-wrap;word-break:break-word}.editor textarea{display:block;width:100%;min-height:75px;padding:8px 10px;border:0;border-block:1px solid #324c3b;border-radius:0;background:#0c1812;color:#efffdd;font:650 16px/1.42 var(--mono);resize:vertical;tab-size:2}.editor textarea:focus{outline:2px solid #b8f2a7;outline-offset:-2px}.lab details{color:var(--mute);font-size:.8rem;margin:8px 1px}.lab summary{cursor:pointer}.labActions{display:flex;gap:7px}.labActions button{font-size:.8rem;height:42px}.labActions button:disabled{opacity:.65}.labActions .secondary{flex:.8;background:#ffe3a8;box-shadow:0 4px #987642}.labStatus{min-height:32px;margin-top:10px!important;color:#eee5c9}.queueTitle{font:800 .7rem var(--mono);color:var(--green)}.lab ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}.lab li{display:grid;grid-template-columns:17px auto 1fr;align-items:center;gap:6px;padding:5px 7px;border:1px solid #4c6b50;border-radius:6px;background:#20372a;color:#d7f2c9}.lab li.fail{border-color:#885b51;background:#412a24;color:#ffb9aa}.lab li code{font-size:.72rem}.lab li small{text-align:right;font-size:.70rem}@media(max-width:380px){.lab{padding:11px}.lab li{grid-template-columns:14px auto 1fr}.lab li small{font-size:.64rem}}#sprintDialog{width:min(510px,calc(100vw - 20px));max-height:90dvh;margin:auto;padding:16px 16px 19px;border:2px solid #7fae7b;border-radius:17px;background:#192f24;color:var(--ink);box-shadow:0 16px 50px #081712ac;overflow:auto}#sprintDialog::backdrop{background:#050e0cbd}#sprintDialog.boss{border-color:#ef9c83}.sprintHeader{display:flex;align-items:center;gap:10px;justify-content:space-between}.sprintHeader h2{font-size:clamp(1.1rem,5vw,1.5rem);margin:3px 0 5px}.sprintHeader strong{font:900 1.65rem var(--mono);color:#ffe3a6}.sprintBar{height:5px;border-radius:6px;overflow:hidden;background:#375242}.sprintBar div{height:100%;background:#a4e4a5}.boss .sprintBar div{background:#ffa084}.sprintPause{font-size:.72rem;color:var(--mute)}.sprintFeedback{min-height:2.6em;font-size:.85rem;color:#ffe1ae}.sprintSkip{flex:none}.boss .tag{color:#ffad98}.sprintHeader .tag{font-weight:900}</style></head>
+<body><main><header><span class="eyebrow">KHOA IT / HOLIDAY ARCADE</span><div class="controls"><button class="tiny" id="language" aria-label="Play in English">EN</button><button class="tiny" id="sound" aria-pressed="false">♫ TẮT</button></div></header>
+<nav class="pickMode" aria-label="Game mode"><button id="modeArcade" aria-pressed="true">Arcade</button><button id="modeCode" aria-pressed="false">Ca debug</button></nav><section class="card" id="card"><div class="stage"><div><span class="tag" id="tag"></span><h1 id="title"></h1><p class="instruction" id="instruction"></p></div>
+<svg class="tree" viewBox="0 0 170 153" aria-hidden="true">
+<defs><linearGradient id="pine" x2="1" y2="1"><stop stop-color="#407a55"/><stop offset="1" stop-color="#1d4c37"/></linearGradient></defs>
+<circle cx="25" cy="22" r="2" fill="#fff2c1"/><circle cx="149" cy="37" r="2" fill="#fff2c1"/><circle cx="139" cy="84" r="3" fill="#fff2c1"/><circle cx="33" cy="100" r="2" fill="#fff2c1"/><circle cx="123" cy="12" r="2" fill="#d8f9e5"/>
+<ellipse cx="86" cy="139" rx="69" ry="9" fill="#12251a"/>
+<path d="M78 101h17v36H78z" fill="#a26c47"/><path d="m85 29 36 45h-14l32 42H32l32-42H51Z" fill="url(#pine)" stroke="#9fdd9a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M54 78q34 23 67 7M44 101q42 19 83 6" fill="none" stroke="#faca81" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 6"/>
+<g class="lights" stroke="#182c20" stroke-width="1.5"><circle cx="66" cy="71" r="4" fill="#ff9c84"/><circle cx="108" cy="81" r="4" fill="#ffeea6"/><circle cx="58" cy="103" r="4" fill="#b6eaff"/><circle cx="111" cy="106" r="5" fill="#ff9c84"/><circle cx="85" cy="93" r="5" fill="#f9c27d"/></g>
+<path d="M70 21a22 22 0 0 1 32 0m-26 5a14 14 0 0 1 20 0m-14 5a6 6 0 0 1 8 0" fill="none" stroke="#fff1b0" stroke-width="3.4" stroke-linecap="round"/><circle cx="86" cy="36" r="2.3" fill="#fff1b0"/>
+<rect x="16" y="115" width="35" height="21" rx="3" fill="#d27c70"/><path d="M31 115v21M17 124h32" stroke="#ffd49a" stroke-width="3"/><rect x="114" y="122" width="37" height="14" rx="5" fill="#ffe0a0"/><circle cx="143" cy="129" r="2" fill="#346c47"/><circle cx="136" cy="129" r="2" fill="#346c47"/>
+</svg></div>
+<div class="stats"><div><small id="timeLabel"></small><b id="clock"></b></div><div><small id="scoreLabel"></small><b id="score"></b></div><div><small id="bestLabel"></small><b id="best"></b></div></div>
+<div class="deck"><div class="packet"><code id="file"></code><b id="combo"></b></div><div class="track" id="track" aria-hidden="true"><div class="zone good" id="good">✓</div><div class="zone bait" id="bait">×</div><div class="needle" id="needle"></div></div>
+<div class="legend"><span class="g" id="goodLabel"></span><span class="r" id="baitLabel"></span></div><p id="feedback" class="feedback" aria-live="polite"></p><button id="action" class="action"></button></div></section>
+<section class="card lab" id="lab" aria-labelledby="labTitle" hidden>
+<span class="tag" id="labTag"></span><h2 id="labTitle"></h2><p class="instruction" id="labIntro" style="max-width:none"></p>
+<div class="stepnav" aria-label="Coding levels"><button id="labLevel0"></button><button id="labLevel1"></button><button id="labLevel2"></button></div>
+<p id="labGoal" class="labGoal"></p><div class="vars"><code id="labVar0"></code><code id="labVar1"></code><code id="labVar2"></code></div>
+<div class="editor"><label id="labLabel" for="botSource"></label><pre>bool shouldSend(int strength, bool fake, bool urgent) {</pre><textarea id="botSource" rows="3" maxlength="400" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><pre>}</pre></div>
+<details id="labDetails"><summary id="labHintLabel"></summary><p id="labHint"></p></details>
+<div class="labActions"><button class="action" type="button" id="labRun"></button><button class="action secondary" type="button" id="labNext" hidden></button></div>
+<p id="labStatus" class="labStatus" aria-live="polite"></p><div class="queueTitle" id="labQueue"></div><ul id="labRows"></ul></section><footer id="foot"></footer></main>
+<dialog id="sprintDialog" aria-labelledby="sprintTitle"><div class="sprintHeader"><div><span id="sprintBadge" class="tag"></span><h2 id="sprintTitle"></h2></div><strong id="sprintClock"></strong></div>
+<div class="sprintBar" aria-hidden="true"><div id="sprintFill"></div></div><p id="sprintPause" class="sprintPause"></p><p id="sprintGoal" class="labGoal"></p>
+<div class="editor"><label for="sprintInput" id="sprintLabel"></label><pre>bool shouldSend(int strength, bool fake, bool urgent) {</pre><textarea id="sprintInput" rows="3" maxlength="400" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><pre>}</pre></div>
+<p id="sprintFeedback" class="sprintFeedback" aria-live="polite"></p><div class="labActions"><button class="action" type="button" id="sprintRun"></button><button type="button" class="tiny sprintSkip" id="sprintSkip"></button></div></dialog>
+<script src="bot-engine.js"></script><script src="debug-sprint.js"></script><script>
+'use strict';
+const Game=(()=>{
+ const LIMIT=30, files=['hello_world.c','lab01_final_FINAL.zip','bai_nhom_mot_minh_lam.zip','dau_cham_phay.txt','khong_phai_virus.exe','ong_gia_noel.py','readme_doc_ky.md'];
+ function packet(i,hits){
+  const dir=i%2?-1:1,w=Math.max(.135,.27-hits*.013),centers=[.52,.67,.38,.52,.64,.38,.60],center=centers[i%centers.length];
+  const bait=i>=3?{center:center>.5?.21:.79,w:.14}:null;
+  return {p:dir===1?0:1,dir,w,center,bait,v:Math.min(1.55,.70+.056*hits)};
+ }
+ function make(best=0){return {mode:'ready',challenge:null,attempt:0,remaining:LIMIT,points:0,streak:0,hits:0,i:0,best,result:'ready',gap:0,round:packet(0,0)}}
+ function start(s){const best=s.best;Object.assign(s,make(best),{mode:'play',result:'start'});}
+ const contains=(p,x,w)=>Math.abs(p-x)<=w/2;
+ function resolve(s,result){
+  s.result=result;
+  if(result==='good'||result==='bossGood'){s.hits++;s.streak++;s.points+=result==='bossGood'?3:s.streak%3===0?2:1;s.best=Math.max(s.best,s.points);}
+  else {s.streak=0;if(result==='bossFail')s.points=Math.max(0,s.points-2);}
+  s.gap=result==='bait'?.62:.33;
+  s.i++;s.round=packet(s.i,s.hits);
+ }
+ function press(s,rng=Math.random){
+  if(s.mode!=='play'){start(s);return 'start'}
+  if(s.gap>0||s.challenge)return 'ignored';
+  const {p,w,center,bait}=s.round;
+  const result=contains(p,center,w)?'good':bait&&contains(p,bait.center,bait.w)?'bait':'miss';
+  if(result==='good'){s.challenge=DebugSprint.choose(++s.attempt,rng);return 'challenge';}
+  resolve(s,result);return result;
+ }
+ function grade(s,passed){
+  if(!s.challenge||s.mode!=='play')return false;
+  const boss=s.challenge.boss;s.challenge=null;
+  resolve(s,passed?(boss?'bossGood':'good'):(boss?'bossFail':'debugFail'));
+  return true;
+ }
+ function tick(s,dt){
+  if(s.mode!=='play')return;
+  if(s.challenge){s.challenge.left=Math.max(0,s.challenge.left-dt);if(s.challenge.left<=0)grade(s,false);return;}
+  s.remaining=Math.max(0,s.remaining-dt);
+  if(s.remaining<=0){s.mode='end';s.result='end';return;}
+  if(s.gap>0){s.gap=Math.max(0,s.gap-dt);return}
+  const q=s.round;q.p+=q.dir*q.v*dt;
+  if(q.p>=1||q.p<=0)resolve(s,'timeout');
+ }
+ return {LIMIT,files,make,press,tick,packet,grade};
+})();
+if(typeof module==='object'&&module.exports)module.exports=Game;
+if(typeof document!=='undefined'){
+const t={
+ vi:{title:'Noel Mất Wi-Fi',tag:'Năm nhất IT · Còn 30 giây',instruction:'Canh ô xanh, sửa code đúng giờ mới được điểm. Né Wi‑Fi giả.',time:'CÒN LẠI',score:'ĐIỂM',best:'KỶ LỤC',good:'✓ WI-FI CÂY THÔNG',bait:'× WIFI_CHUA',play:'BẮT ĐẦU',send:'NỘP LAB',retry:'NỘP LẠI',ready:'23:59. Mạng ký túc xá bay màu. Cây thông còn một vạch.',start:'Trúng ô xanh để mở bài sửa code. Hết giờ boss: −2 điểm.',goodCopy:['Nộp được. Thiếu dấu ; tính sau.','200 OK. Trên cây thông chạy ngon.','Nộp bài nhóm. Một người gánh bốn người.','Deadline bị cây thông đè bẹp.'],bonus:'+2! Chuỗi 3. Ông già Noel duyệt bằng niềm tin.',baitCopy:'Wifi chùa của tuần lộc. Mất chuỗi!',miss:'Sai nhịp. Gói tin rớt vào ly cacao.',timeout:'Gói tin đi lạc. Chắc qua máy thầy rồi.',end:(n,h)=>'Hết giờ! Nộp '+h+' file, '+n+' điểm. '+(h?'Giữ lại cây thông, năm sau xài tiếp.':'Ông già Noel: “Trên máy chú chạy mà.”'),foot:'Space hoặc chạm. Không cần Wi‑Fi thật để chơi.',sound:['♫ TẮT','♫ BẬT']},
+ en:{title:'Christmas Wi-Fi Is Down',tag:'First-year IT · 30 seconds left',instruction:'Hit green, then fix the code before time runs out to score.',time:'TIME',score:'SCORE',best:'BEST',good:'✓ CHRISTMAS TREE WI-FI',bait:'× FREE_WIFI',play:'START',send:'SUBMIT LAB',retry:'TRY AGAIN',ready:'23:59. Dorm Wi‑Fi is dead. The tree has one bar.',start:'Hit green to open a code challenge. Fail a boss and lose 2 points.',goodCopy:['Submitted. Missing semicolon? Later.','200 OK. It works on the tree.','Group project uploaded. One person carried.','The Christmas tree crushed the deadline.'],bonus:'+2! Streak of three. Santa rubber-stamped it.',baitCopy:'The reindeer’s fake hotspot. Streak lost!',miss:'Wrong beat. Your packet fell into the cocoa.',timeout:'Packet lost. Maybe it reached your lecturer.',end:(n,h)=>'Time’s up! '+h+' files, '+n+' points. '+(h?'Save that tree for next year.':'Santa: “It works on my machine.”'),foot:'Space or tap. No actual Wi‑Fi required to play.',sound:['♫ OFF','♫ ON']}
+};
+const el=id=>document.getElementById(id);
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const get=(k)=>{try{return localStorage.getItem(k)}catch{return null}};
+let lang=get('noel-wifi-lang')==='en'?'en':'vi', muted=get('noel-wifi-sound')!=='on',last=null,stored=Number(get('noel-wifi-sprint-best'))||0,ctx=null;
+const s=Game.make(Math.max(0,stored));let prev='',openQ=null,challengeErr=null,debugAt=null;
+const set=(id,value)=>{const a=el(id);if(a.textContent!==String(value))a.textContent=value;};
+function interval(id,c,w){el(id).style.left=(c-w/2)*100+'%';el(id).style.width=w*100+'%';}
+function draw(){
+ const d=t[lang],r=s.round,match=s.mode==='play';
+ document.documentElement.lang=lang;document.title=d.title;
+ for(const id of ['title','tag','instruction','timeLabel','scoreLabel','bestLabel','goodLabel','baitLabel','foot'])set(id,d[id==='timeLabel'?'time':id==='scoreLabel'?'score':id==='bestLabel'?'best':id==='goodLabel'?'good':id==='baitLabel'?'bait':id]);
+ set('language',lang==='vi'?'EN':'VI');el('language').setAttribute('aria-label',lang==='vi'?'Play in English':'Chơi tiếng Việt');
+ set('sound',d.sound[+!muted]);el('sound').setAttribute('aria-pressed',String(!muted));
+ set('clock',Math.ceil(s.remaining)+'s');set('score',s.points);set('best',s.best);
+ set('file','> '+Game.files[s.i%Game.files.length]);set('combo',s.streak>0?'×'+s.streak:'—');
+ set('action',match?d.send:s.mode==='end'?d.retry:d.play);
+ interval('good',r.center,r.w);if(r.bait)interval('bait',r.bait.center,r.bait.w);
+ el('bait').hidden=!r.bait;el('needle').style.left=((s.mode==='ready'?.13:Math.max(.01,Math.min(.99,r.p)))*100)+'%';
+ el('track').style.opacity=s.gap>0?.44:1;
+ el('track').dataset.zone=match&&s.gap<=0&&Math.abs(r.p-r.center)<=r.w/2?'good':'idle';
+ el('card').classList.toggle('live',match);
+ const message=s.result==='bossGood'? (lang==='vi'?'Hạ boss +3. Tuần lộc đã approve PR.':'Boss beaten: +3. The reindeer approved your PR.') : s.result==='bossFail'? (lang==='vi'?'Boss úp sọt: −2 điểm (tối thiểu 0).':'Boss ambush: −2 points (minimum 0).') : s.result==='debugFail'? (lang==='vi'?'Không qua bài debug. Gói này không có điểm.':'Debug failed. No points for this packet.') :s.result==='good'?(s.streak%3===0?d.bonus:d.goodCopy[(s.hits-1)%d.goodCopy.length]):s.result==='end'?d.end(s.points,s.hits):s.result==='bait'?d.baitCopy:d[s.result];
+ if(message!==prev){set('feedback',message);prev=message;}
+ el('feedback').className='feedback '+(s.result==='good'?'ok':['bait','miss','timeout','bossFail','debugFail'].includes(s.result)?'no':'');
+ if(s.best!==stored){stored=s.best;save('noel-wifi-sprint-best',stored);}
+ renderSprint();
+}
+function blip(good){
+ if(muted)return;try{ctx??=new AudioContext();ctx.resume();const a=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(good?520:190,a);o.frequency.exponentialRampToValueAtTime(good?880:105,a+.13);g.gain.setValueAtTime(.085,a);g.gain.exponentialRampToValueAtTime(.001,a+.14);o.connect(g).connect(ctx.destination);o.start();o.stop(a+.15);}catch{}
+}
+const dlg=el('sprintDialog'), input=el('sprintInput');
+function renderSprint(){
+ const q=s.challenge, vi=lang==='vi';
+ if(!q){if(dlg.open)dlg.close();openQ=null;debugAt=null;return;}
+ const data=DebugSprint.get(q);
+ if(q!==openQ){
+   openQ=q;challengeErr=null;debugAt=performance.now(); input.value=data.code;
+   if(!dlg.open){dlg.showModal();el('sprintRun').focus();}
+ }
+ dlg.classList.toggle('boss',q.boss);
+ set('sprintBadge',q.boss?(vi?'🎅 BOSS · SANTA SENIOR':'🎅 BOSS · SENIOR SANTA'):(vi?'🎁 BẮT ĐƯỢC GÓI LAB':'🎁 LAB PACKET CAUGHT'));
+ set('sprintTitle',q.boss?(vi?'Sửa được +3 · Rớt −2':'+3 on pass · −2 on fail'):(vi?'Sửa code để lấy điểm':'Fix the code to score'));
+ set('sprintGoal',data[lang]);
+ set('sprintLabel',vi?'Sửa thân hàm (kiểu C)':'Edit the C-style function body');
+ set('sprintPause',vi?'Đồng hồ ván đang dừng. Chỉ đồng hồ debug chạy.':'Arcade clock is paused; only debug time counts.');
+ set('sprintRun',vi?'CHẠY CODE':'RUN CODE');
+ set('sprintSkip',vi?'Bỏ gói':'Skip packet');
+ set('sprintClock',Math.ceil(q.left)+'s');
+ el('sprintFill').style.width=100*q.left/(q.boss?25:15)+'%';
+ const e=challengeErr;
+ let msg=vi?'Có thể sửa và thử lại trước khi hết giờ.':'Edit and retry before time runs out.';
+ if(e?.kind==='syntax'){
+   if(e.type==='expected')msg=vi?'Cú pháp: cần '+e.arg+'.':'Syntax: expected '+e.arg+'.';
+   else if(e.type==='token'||e.type==='extra')msg=vi?'Kiểm tra lại đoạn '+e.arg+'.':'Check this code: '+e.arg+'.';
+   else msg=vi?'Kiểm tra điều kiện, ngoặc và dấu chấm phẩy.':'Check your condition, brackets and semicolon.';
+ }else if(e){
+   const pick=v=>v?(vi?'gửi':'send'):(vi?'chặn':'hold');
+   msg=(vi?'Chưa đúng: ':'Not quite: ')+'strength='+e.strength+', fake='+e.fake+', urgent='+e.urgent+' → '+(vi?'cần ':'expected ')+pick(e.expected)+', '+(vi?'bot ':'bot ')+pick(e.actual)+'.';
+ }
+ set('sprintFeedback',msg);
+}
+function advanceDebug(now){
+ if(!s.challenge||debugAt===null)return;
+ Game.tick(s,Math.max(0,(now-debugAt)/1000));debugAt=now;
+}
+function submitDebug(){
+ advanceDebug(performance.now());
+ if(!s.challenge){draw();return;}
+ try{
+  const result=DebugSprint.check(s.challenge,input.value,LabBot.compile);
+  if(result){challengeErr=result;blip(false);}
+  else {Game.grade(s,true);blip(true);}
+ }catch(e){challengeErr={kind:'syntax',type:e.type,arg:e.arg};blip(false);}
+ draw();
+}
+el('sprintRun').onclick=submitDebug;
+el('sprintSkip').onclick=()=>{Game.grade(s,false);blip(false);draw();};
+dlg.addEventListener('cancel',e=>e.preventDefault());
+dlg.addEventListener('close',()=>{if(!s.challenge)el('action').focus({preventScroll:true});});
+input.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();submitDebug();}});
+function tap(){if(s.challenge)return;const r=Game.press(s);if(r!=='ignored')blip(r==='challenge'||r==='start');draw();}
+el('action').addEventListener('click',tap);el('track').addEventListener('pointerdown',e=>{if(e.isPrimary&&!e.button){e.preventDefault();tap();}});
+window.addEventListener('keydown',e=>{if(!s.challenge&&!el('card').hidden&&e.code==='Space'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.target!==el('language')&&e.target!==el('sound')){e.preventDefault();if(!e.repeat)tap();}});
+el('language').onclick=()=>{lang=lang==='vi'?'en':'vi';save('noel-wifi-lang',lang);draw();};
+el('sound').onclick=()=>{muted=!muted;save('noel-wifi-sound',muted?'off':'on');blip(true);draw();};
+document.addEventListener('visibilitychange',()=>{last=null;if(!document.hidden&&s.challenge){advanceDebug(performance.now());draw();}});
+function raf(now){
+ if(!document.hidden&&s.challenge){advanceDebug(now);draw();}
+ else if(last!==null&&!document.hidden&&!el('card').hidden&&s.mode==='play'){Game.tick(s,Math.min(.05,Math.max(0,(now-last)/1000)));draw()}
+ last=now;requestAnimationFrame(raf);
+}
+draw();requestAnimationFrame(raf);
+}
+</script><script src="bot-ui.js"></script></body></html>
